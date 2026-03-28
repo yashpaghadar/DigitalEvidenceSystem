@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <include layout="@layout/common_toolbar" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_app_gradient">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Upload Evidence"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:textColor="#0D1B2A"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Evidence ID -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Evidence ID"
+                        app:startIconDrawable="@drawable/ic_id"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEvidenceId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:gravity="top|start"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Case ID -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:hint="Case ID"
+                        app:startIconDrawable="@drawable/ic_case"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etCaseId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Investigator ID -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:hint="Investigator ID"
+                        app:startIconDrawable="@drawable/ic_user"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etInvestigatorId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:gravity="top|start"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Description -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:hint="Evidence Description"
+                        app:startIconDrawable="@drawable/ic_description"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textMultiLine"
+                            android:gravity="top|start"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Date Time -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:hint="Date and Time"
+                        app:startIconDrawable="@drawable/ic_calendar"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDateTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:gravity="top|start"
+                            android:paddingTop="15dp"
+                            android:paddingBottom="15dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Select File -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectFile"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Select Evidence File"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="15dp"
+                        app:cornerRadius="10dp"
+                        style="@style/CustomButton"/>
+
+                    <!-- File Name -->
+                    <TextView
+                        android:id="@+id/txtFileName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="No file selected"
+                        android:layout_marginTop="10dp"
+                        android:textColor="#6c757d"/>
+
+                    <!-- Submit -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSubmitEvidence"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Submit Evidence"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="20dp"
+                        app:cornerRadius="10dp"
+                        style="@style/CustomButton"/>
+
+                    <!-- Progress -->
+                    <ProgressBar
+                        android:id="@+id/progressUpload"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="15dp"/>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

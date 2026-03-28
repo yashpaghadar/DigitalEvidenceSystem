@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="true"
+        android:fullBackupContent="@xml/backup_rules"
+
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DigitalEvidenceSystem">
+
+        <!-- Splash Screen (Launcher) -->
+        <activity
+            android:name=".SplashActivity"
+            android:theme="@style/Theme.SplashTheme"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+        <activity android:name=".DashboardActivity" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".LoginActivity" />
+        <activity android:name=".SigninActivity" />
+        <activity android:name=".UploadEvidenceActivity" />
+        <activity android:name=".EvidenceRecordActivity" />
+        <activity android:name=".AccountActivity" />
+        <activity android:name=".RegisterNewCaseActivity" />
+        <activity android:name=".ViewEvidenceActivity" />
+        <activity android:name=".VerifyEvidenceActivity" />
+        <activity android:name=".ViewAllEvidenceActivity" />
+        <activity android:name=".AuditLogActivity" />
+    </application>
+
+</manifest>

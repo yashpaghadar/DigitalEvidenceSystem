@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Toolbar -->
+        <include layout="@layout/common_toolbar" />
+
+        <!-- Main Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="20dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_app_gradient">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Verify Evidence"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_gravity="center"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Validate integrity of uploaded digital evidence"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                android:layout_gravity="center"
+                android:layout_marginBottom="20dp"/>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Evidence ID -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter Evidence ID"
+                        app:startIconDrawable="@drawable/ic_id"
+                        app:boxBackgroundMode="outline"
+                        app:boxStrokeColor="@color/hint_box_color"
+                        app:hintTextColor="@color/hint_color"
+                        app:boxCornerRadiusTopStart="4dp"
+                        app:boxCornerRadiusTopEnd="4dp"
+                        app:boxCornerRadiusBottomStart="4dp"
+                        app:boxCornerRadiusBottomEnd="4dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etEvidenceId"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:paddingTop="16dp"
+                            android:paddingBottom="16dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Verify Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerifyEvidence"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Verify Evidence"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="20dp"
+                        app:cornerRadius="10dp"
+                        style="@style/CustomButton"/>
+
+                    <!-- Progress -->
+                    <ProgressBar
+                        android:id="@+id/progressVerify"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="15dp"
+                        android:visibility="gone"/>
+
+                    <!-- Result Card -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/resultCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="4dp">
+
+                        <TextView
+                            android:id="@+id/txtVerificationResult"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Verification Result"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:padding="16dp"
+                            android:gravity="center"
+                            android:textColor="#0D1B2A"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- View All Evidence -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnViewAllEvidence"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="View All Evidence"
+                        android:textColor="@android:color/white"
+                        android:layout_marginTop="20dp"
+                        app:cornerRadius="10dp"
+                        style="@style/CustomButton"/>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

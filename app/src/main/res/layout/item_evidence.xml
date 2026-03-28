@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="8dp"
+    app:cardUseCompatPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/log_card_bg">
+
+        <!-- 🔵 HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/log_header_bg">
+
+            <TextView
+                android:id="@+id/tvEvidenceId"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Evidence ID"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#FFFFFF"/>
+
+            <!-- STATUS CHIP -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VERIFIED"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"/>
+        </LinearLayout>
+
+        <!-- ⚪ CONTENT -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/tvCaseId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Case ID"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:drawableStart="@android:drawable/ic_menu_agenda"
+                android:drawablePadding="6dp"/>
+
+            <TextView
+                android:id="@+id/tvTimestamp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Uploaded Time"
+                android:textSize="13sp"
+                android:textColor="#616161"
+                android:layout_marginTop="6dp"
+                android:drawableStart="@android:drawable/ic_menu_recent_history"
+                android:drawablePadding="6dp"/>
+
+            <TextView
+                android:id="@+id/tvNewTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Verified Time"
+                android:textSize="13sp"
+                android:textColor="#616161"
+                android:layout_marginTop="6dp"
+                android:drawableStart="@android:drawable/ic_menu_today"
+                android:drawablePadding="6dp"/>
+
+            <Button
+                android:id="@+id/btnViewEvidence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Evidence"
+                android:layout_marginTop="14dp"
+                style="@style/CustomButton"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

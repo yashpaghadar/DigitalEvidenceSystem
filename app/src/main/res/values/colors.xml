@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="backgroundColor">#F4F7FB</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="teal_700">#018786</color>
+
+    <color name="primary">#1A237E</color>
+    <color name="primary_dark">#0D1B2A</color>
+    <color name="secondary">#18238A</color>
+    <color name="accent">#3F51B5</color>
+    <color name="background">#F4F7FB</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#0D1B2A</color>
+    <color name="text_secondary">#4C648C</color>
+
+    <!-- Icon Background Colors -->
+    <color name="icon_bg_blue">#E3F2FD</color>
+    <color name="icon_bg_green">#E8F5E9</color>
+    <color name="icon_bg_purple">#F3E5F5</color>
+    <color name="icon_bg_orange">#FBE9E7</color>
+
+    <color name="hint_color">#5D5D5D</color>
+    <color name="hint_box_color">#9E9E9E</color>
+</resources>
