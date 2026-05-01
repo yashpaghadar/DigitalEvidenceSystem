@@ -6,6 +6,13 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.graphics.Color;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONObject;
 
 public class ViewEvidenceActivity extends BaseActivity {
 
@@ -62,6 +69,7 @@ public class ViewEvidenceActivity extends BaseActivity {
         TextView txtMetadata = view.findViewById(R.id.txtMetadata);
         TextView txtHash = view.findViewById(R.id.txtHash);
         TextView txtTime = view.findViewById(R.id.txtTime);
+        TextView txtStatus = view.findViewById(R.id.txtStatus);
         Button btnViewFile = view.findViewById(R.id.btnViewFile);
 
         txtId.setText("Evidence ID: " + evidenceId);
@@ -69,6 +77,11 @@ public class ViewEvidenceActivity extends BaseActivity {
         txtMetadata.setText("Metadata: " + metadata);
         txtHash.setText("Evidence Hash Data: " + hash);
         txtTime.setText("Added On: " + timestamp);
+        txtStatus.setText("Status: Checking...");
+        txtStatus.setTextColor(Color.GRAY);
+
+        // 🔥 CALL VERIFY API HERE
+        verifyEvidenceStatus(evidenceId, txtStatus);
 
         btnViewFile.setOnClickListener(v -> {
             String url = "https://ipfs.io/ipfs/" + cid;
@@ -77,6 +90,58 @@ public class ViewEvidenceActivity extends BaseActivity {
         });
 
         evidenceContainer.addView(view);
+    }
+    private void verifyEvidenceStatus(String evidenceId, TextView txtStatus) {
+
+        String url = "https://evidence-backend-g0t5.onrender.com/verifyEvidence";
+
+        try {
+            JSONObject jsonBody = new JSONObject();
+            jsonBody.put("evidenceId", evidenceId);
+
+            JsonObjectRequest request = new JsonObjectRequest(
+                    Request.Method.POST,
+                    url,
+                    jsonBody,
+
+                    response -> {
+                        try {
+                            boolean success = response.getBoolean("success");
+
+                            if (!success) {
+                                txtStatus.setText("Status: Error");
+                                txtStatus.setTextColor(Color.RED);
+                                return;
+                            }
+
+                            String status = response.getString("status");
+
+                            if (status.equals("VALID")) {
+                                txtStatus.setText("Status: ✔ VALID EVIDENCE");
+                                txtStatus.setTextColor(Color.parseColor("#0F6201"));
+                            } else {
+                                txtStatus.setText("Status: ⚠ TAMPERED EVIDENCE");
+                                txtStatus.setTextColor(Color.parseColor("#D13E2F"));
+                            }
+
+                        } catch (Exception e) {
+                            txtStatus.setText("Status: Error");
+                            txtStatus.setTextColor(Color.RED);
+                            e.printStackTrace();
+                        }
+                    },
+
+                    error -> {
+                        txtStatus.setText("Status: Server Error");
+                        txtStatus.setTextColor(Color.RED);
+                    }
+            );
+
+            Volley.newRequestQueue(this).add(request);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
 

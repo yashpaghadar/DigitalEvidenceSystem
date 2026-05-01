@@ -29,6 +29,17 @@
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"
                 android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:id="@+id/admin_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Admin Access Only"
+                android:textSize="22sp"
+                android:layout_gravity="center"
+                android:textStyle="bold"
+                android:textColor="@color/text_secondary"
+                android:layout_marginTop="6dp"/>
         </LinearLayout>
 
         <!-- Cards Container -->
@@ -78,7 +89,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:text="Register Case"
+                            android:text="Register Case (Admin)"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textSize="18sp"
@@ -96,6 +107,61 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_assign_case"
+                android:layout_width="match_parent"
+                android:layout_height="85dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="@color/card_bg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+
+                    <!-- Icon -->
+                    <LinearLayout
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@color/icon_bg_blue"
+                        android:gravity="center"
+                        android:layout_marginEnd="16dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_assign"
+                            app:tint="@color/primary"/>
+                    </LinearLayout>
+
+                    <!-- Text -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Assign Cases"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Assign case to investigator"
+                            android:textSize="14.5sp"
+                            android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
             <!-- Upload Evidence -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/card_upload"

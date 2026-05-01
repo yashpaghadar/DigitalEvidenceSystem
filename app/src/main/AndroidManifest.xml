@@ -38,6 +38,7 @@
         <activity android:name=".VerifyEvidenceActivity" />
         <activity android:name=".ViewAllEvidenceActivity" />
         <activity android:name=".AuditLogActivity" />
+        <activity android:name=".AssignCaseActivity" />
     </application>
 
 </manifest>

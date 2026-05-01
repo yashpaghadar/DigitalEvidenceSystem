@@ -11,7 +11,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 public class AccountActivity extends BaseActivity {
 
-    TextInputEditText txtInvestigatorId, txtEmail, txtMobile, txtCases;
+    TextInputEditText txtInvestigatorId, txtEmail, txtMobile, txtCases, txtRole;
     Button btnLogout;
     DatabaseHelper db;
     FirebaseFirestore fb;
@@ -27,6 +27,7 @@ public class AccountActivity extends BaseActivity {
         txtMobile = findViewById(R.id.txtMobile);
         txtCases = findViewById(R.id.txtCases);
         btnLogout = findViewById(R.id.btnLogout);
+        txtRole = findViewById(R.id.txtRole);
         db = new DatabaseHelper(this);
         fb = FirebaseFirestore.getInstance();
 
@@ -53,6 +54,7 @@ public class AccountActivity extends BaseActivity {
                 txtInvestigatorId.setText(investigatorId);
                 txtEmail.setText(document.getString("email"));
                 txtMobile.setText(document.getString("mobile"));
+                txtRole.setText(document.getString("role"));
             }
         });
 

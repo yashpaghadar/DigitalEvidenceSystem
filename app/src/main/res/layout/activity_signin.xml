@@ -159,6 +159,27 @@
                         android:paddingBottom="16dp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:hint="Select Role"
+                    app:startIconDrawable="@drawable/ic_user"
+                    app:endIconMode="dropdown_menu"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/hint_box_color"
+                    app:hintTextColor="@color/hint_color">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/spinnerRole"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="16dp"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <!-- Create Account Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSubmit"

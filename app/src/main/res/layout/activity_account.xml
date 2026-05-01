@@ -134,6 +134,30 @@
                         android:paddingBottom="14dp"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Role -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Role"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/hint_box_color"
+                    app:hintTextColor="@color/hint_color"
+                    app:boxCornerRadiusTopStart="4dp"
+                    app:boxCornerRadiusTopEnd="4dp"
+                    app:boxCornerRadiusBottomStart="4dp"
+                    app:boxCornerRadiusBottomEnd="4dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtRole"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:gravity="top|start"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="14dp"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <!-- Cases -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"

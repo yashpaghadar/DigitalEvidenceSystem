@@ -25,7 +25,7 @@ public class VerifyEvidenceActivity extends BaseActivity {
     TextInputEditText etEvidenceId;
     Button btnVerifyEvidence, btnViewAllEvidence;
     TextView txtVerificationResult;
-
+    LoadingDialog loadingDialog;
     FirebaseFirestore db;
 
     @Override
@@ -39,9 +39,12 @@ public class VerifyEvidenceActivity extends BaseActivity {
         btnVerifyEvidence = findViewById(R.id.btnVerifyEvidence);
         btnViewAllEvidence = findViewById(R.id.btnViewAllEvidence);
         txtVerificationResult = findViewById(R.id.txtVerificationResult);
+        loadingDialog = new LoadingDialog(this);
 
         // ✅ VERIFY BUTTON
         btnVerifyEvidence.setOnClickListener(v -> {
+            loadingDialog.show("Verify Evidence...");
+            loadingDialog.setExtraText("Please do not close the app");
             String evidenceId = etEvidenceId.getText().toString().trim();
 
             if (evidenceId.isEmpty()) {
@@ -145,11 +148,13 @@ public class VerifyEvidenceActivity extends BaseActivity {
                                             Log.e("AUDIT_LOG", "Failed to log verify action", e);
                                         });
                             }
+                            loadingDialog.dismiss();
 
                         } catch (Exception e) {
                             txtVerificationResult.setText("❌ Parsing Error");
                             txtVerificationResult.setTextColor(Color.parseColor("#D13E2F"));
                             e.printStackTrace();
+                            loadingDialog.dismiss();
                         }
                     },
 
@@ -157,6 +162,8 @@ public class VerifyEvidenceActivity extends BaseActivity {
                         txtVerificationResult.setText("❌ Server Error");
                         txtVerificationResult.setTextColor(Color.parseColor("#D13E2F"));
                         Log.e("API_ERROR", error.toString());
+                        loadingDialog.dismiss();
+
                     }
             );
 

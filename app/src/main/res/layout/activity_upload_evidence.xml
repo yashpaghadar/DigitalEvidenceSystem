@@ -74,15 +74,19 @@
                         app:startIconDrawable="@drawable/ic_case"
                         app:boxBackgroundMode="outline"
                         app:boxStrokeColor="@color/hint_box_color"
-                        app:hintTextColor="@color/hint_color">
+                        app:hintTextColor="@color/hint_color"
+                        app:endIconMode="dropdown_menu">
 
-                        <com.google.android.material.textfield.TextInputEditText
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/etCaseId"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:inputType="none"
                             android:gravity="top|start"
                             android:paddingTop="15dp"
-                            android:paddingBottom="15dp"/>
+                            android:paddingBottom="15dp"
+                            android:paddingStart="15dp"
+                            android:paddingEnd="15dp"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Investigator ID -->

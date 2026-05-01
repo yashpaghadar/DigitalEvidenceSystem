@@ -23,4 +23,9 @@
 
     <color name="hint_color">#5D5D5D</color>
     <color name="hint_box_color">#9E9E9E</color>
+
+    <color name="Valid">#0F6201</color>
+    <color name="not_Valid">#D13E2F</color>
+
+
 </resources>

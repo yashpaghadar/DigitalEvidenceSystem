@@ -40,6 +40,7 @@ public class DatabaseHelper {
                            String email,
                            String mobile,
                            String password,
+                           String role,
                            FirestoreCallback<Boolean> callback) {
 
         Map<String, Object> user = new HashMap<>();
@@ -47,6 +48,7 @@ public class DatabaseHelper {
         user.put("email", email);
         user.put("mobile", mobile);
         user.put("password", password);
+        user.put("role", role);
 
         db.collection("investigators")
                 .document(investigatorId)
@@ -56,7 +58,7 @@ public class DatabaseHelper {
     }
 
     public void checkLogin(String investigatorId, String password,
-                           FirestoreCallback<Boolean> callback) {
+                           FirestoreLoginCallback callback) {
 
         db.collection("investigators")
                 .document(investigatorId)
@@ -65,12 +67,15 @@ public class DatabaseHelper {
 
                     if (document.exists() &&
                             password.equals(document.getString("password"))) {
-                        callback.onComplete(true);
+
+                        String role = document.getString("role"); // ✅ GET ROLE
+                        callback.onComplete(true, role);
+
                     } else {
-                        callback.onComplete(false);
+                        callback.onComplete(false, null);
                     }
                 })
-                .addOnFailureListener(e -> callback.onComplete(false));
+                .addOnFailureListener(e -> callback.onComplete(false, null));
     }
 
     public void getUserData(String investigatorId,

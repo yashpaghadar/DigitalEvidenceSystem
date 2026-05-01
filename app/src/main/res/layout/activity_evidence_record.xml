@@ -40,6 +40,7 @@
                 android:layout_height="wrap_content"
                 android:text="View all registered cases and uploaded evidence"
                 android:textSize="14.5sp"
+                android:gravity="center"
                 android:textColor="@color/text_secondary"
                 android:layout_marginTop="6dp"/>
         </LinearLayout>

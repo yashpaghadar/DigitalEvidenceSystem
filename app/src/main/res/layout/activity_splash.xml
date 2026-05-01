@@ -43,6 +43,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Secure • Immutable • Decentralized"
+            android:layout_gravity="center"
             android:textColor="#B0BEC5"
             android:textSize="15sp"
             android:layout_marginTop="6dp"/>

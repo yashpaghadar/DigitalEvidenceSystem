@@ -80,10 +80,12 @@
 
                 <!-- Investigator ID -->
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutInvestigator"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="Investigator ID"
+                    android:hint="Select Investigator"
+                    app:endIconMode="dropdown_menu"
                     app:boxBackgroundMode="outline"
                     app:boxStrokeColor="@color/hint_box_color"
                     app:hintTextColor="@color/hint_color"
@@ -92,16 +94,18 @@
                     app:boxCornerRadiusBottomStart="4dp"
                     app:boxCornerRadiusBottomEnd="4dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <AutoCompleteTextView
                         android:id="@+id/etInvestigatorId"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="top|start"
-                        android:paddingTop="15dp"
-                        android:paddingBottom="15dp"/>
+                        android:inputType="none"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:paddingTop="16dp"
+                        android:paddingLeft="15dp"
+                        android:paddingBottom="16dp"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <!-- Description -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"

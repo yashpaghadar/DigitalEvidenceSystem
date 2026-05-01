@@ -1,5 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
-
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -18,37 +16,88 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- CASE ID -->
-        <TextView
-            android:id="@+id/tvCaseId"
+        <!-- TOP ROW -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Case #12345"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"/>
+            android:orientation="horizontal">
 
-        <!-- INVESTIGATOR -->
-        <TextView
-            android:id="@+id/tvInvestigator"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Investigator: John Doe"
-            android:textSize="14sp"
-            android:textColor="@color/text_secondary"
-            android:layout_marginTop="6dp"/>
+            <!-- LEFT SIDE -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <!-- DESCRIPTION -->
-        <TextView
-            android:id="@+id/tvDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Description: "
-            android:textSize="13sp"
-            android:textColor="@color/text_secondary"
-            android:layout_marginTop="4dp"
-            android:maxLines="2"
-            android:ellipsize="end"/>
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvCaseId"
+                    android:text="Case #101"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="@color/text_primary"/>
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvInvestigator"
+                    android:text="Investigator: yash"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="6dp"/>
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvDescription"
+                    android:text="Description: testing"
+                    android:textSize="13sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="4dp"
+                    android:maxLines="2"
+                    android:ellipsize="end"/>
+
+            </LinearLayout>
+
+            <!-- RIGHT SIDE STATUS -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="end">
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvAllValid"
+                    android:text="All Valid"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F6201"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvValidCount"
+                    android:text="2 Valid"
+                    android:textSize="12sp"
+                    android:textColor="#0F6201"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:id="@+id/tvTamperedCount"
+                    android:text="1 Tampered"
+                    android:textSize="12sp"
+                    android:textColor="#D13E2F"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
 
         <!-- BOTTOM ROW -->
         <LinearLayout
@@ -58,31 +107,29 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <!-- EVIDENCE COUNT -->
             <TextView
+                android:layout_height="wrap_content"
                 android:id="@+id/tvEvidenceCount"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="3 Evidence"
+                android:text="Total Evidence: 2"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_secondary"/>
 
-            <!-- VIEW BUTTON (LIGHT STYLE) -->
             <TextView
                 android:id="@+id/btnOpen"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="VIEW Evidence"
+                android:text="VIEW"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/white"
-                android:paddingHorizontal="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="6dp"
                 style="@style/CustomButton"
-                android:clickable="true"
-                android:focusable="true"/>
+                android:clickable="true"/>
+
         </LinearLayout>
 
     </LinearLayout>
